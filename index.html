@@ -47,9 +47,7 @@
       align-items: center;
     }
 
-    .header {
-      margin-bottom: 64px;
-    }
+    .header { margin-bottom: 64px; }
 
     .title-vertical {
       writing-mode: vertical-rl;
@@ -76,23 +74,40 @@
       transition: transform 0.4s ease;
     }
 
-    .painter-card:hover {
-      transform: translateY(-6px);
-    }
+    .painter-card:hover { transform: translateY(-6px); }
 
     .painter-avatar {
       width: 80px;
       height: 80px;
       border-radius: 50%;
       border: 2px solid var(--seal);
-      background-size: cover;
-      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 40% 40%, #f5f0e8, #e8e0d4);
       transition: box-shadow 0.4s ease, border-color 0.4s ease;
+      position: relative;
+    }
+
+    .painter-avatar::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(184, 160, 128, 0.3);
     }
 
     .painter-card:hover .painter-avatar {
       box-shadow: 0 4px 16px rgba(139, 115, 85, 0.3);
       border-color: var(--accent);
+    }
+
+    .painter-seal {
+      font-size: 30px;
+      color: var(--accent);
+      font-weight: 700;
+      user-select: none;
+      z-index: 1;
     }
 
     .painter-name {
@@ -128,7 +143,7 @@
       letter-spacing: 6px;
     }
 
-    /* Modal */
+    /* ===== 模态框 ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -161,9 +176,7 @@
       transition: transform 0.4s ease;
     }
 
-    .modal-overlay.active .modal {
-      transform: translateY(0);
-    }
+    .modal-overlay.active .modal { transform: translateY(0); }
 
     .modal-close {
       position: absolute;
@@ -180,9 +193,7 @@
       font-family: var(--font);
     }
 
-    .modal-close:hover {
-      color: var(--text);
-    }
+    .modal-close:hover { color: var(--text); }
 
     .modal-nav {
       position: absolute;
@@ -199,44 +210,52 @@
       font-family: var(--font);
     }
 
-    .modal-nav:hover {
-      color: var(--text);
-    }
-
+    .modal-nav:hover { color: var(--text); }
     .modal-prev { left: 0; }
     .modal-next { right: 0; }
-
-    .modal-portrait {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 2px solid var(--seal);
-      background-size: cover;
-      background-position: center;
-      margin: 0 auto 20px;
-    }
 
     .modal-artworks {
       display: flex;
       gap: 12px;
       overflow-x: auto;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       padding-bottom: 8px;
+    }
+
+    .modal-artworks .aw-item {
+      height: 180px;
+      flex-shrink: 0;
+      position: relative;
     }
 
     .modal-artworks img {
       height: 180px;
       border-radius: 2px;
-      flex-shrink: 0;
       object-fit: cover;
       cursor: pointer;
       opacity: 0.92;
       transition: opacity 0.3s;
     }
 
-    .modal-artworks img:hover {
-      opacity: 1;
+    .modal-artworks img:hover { opacity: 1; }
+
+    .modal-artworks .aw-fallback {
+      display: none;
+      height: 180px;
+      width: 240px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d4 50%, #f5f0e8 100%);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--line);
+      font-size: 14px;
+      letter-spacing: 2px;
+      border: 1px dashed var(--line);
     }
+
+    .modal-artworks img.error { display: none; }
+    .modal-artworks img.error + .aw-fallback { display: flex; }
 
     .modal-name {
       font-size: 24px;
@@ -290,11 +309,9 @@
       border-bottom-color: var(--accent);
     }
 
-    .modal-masterpieces .mp-link::before {
-      content: '— ';
-    }
+    .modal-masterpieces .mp-link::before { content: '— '; }
 
-    /* Lightbox */
+    /* ===== 灯箱 ===== */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -329,17 +346,33 @@
       z-index: 10;
     }
 
-    .lightbox-close:hover {
-      color: #fff;
-    }
+    .lightbox-close:hover { color: #fff; }
 
     .lightbox-img {
       max-width: 92vw;
-      max-height: 82vh;
+      max-height: 75vh;
       object-fit: contain;
       border-radius: 2px;
       box-shadow: 0 8px 40px rgba(0,0,0,0.5);
     }
+
+    .lightbox-placeholder {
+      display: none;
+      width: 60vw;
+      max-width: 600px;
+      padding: 60px 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-family: var(--font);
+      font-size: 16px;
+      letter-spacing: 3px;
+      line-height: 2;
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 2px;
+    }
+
+    .lightbox-img.error { display: none; }
+    .lightbox-img.error ~ .lightbox-placeholder { display: block; }
 
     .lightbox-caption {
       color: rgba(255,255,255,0.6);
@@ -363,77 +396,33 @@
       transition: color 0.2s;
     }
 
-    .lightbox-nav:hover {
-      color: #fff;
-    }
-
+    .lightbox-nav:hover { color: #fff; }
     .lightbox-prev { left: 8px; }
     .lightbox-next { right: 8px; }
 
-    /* Scrollbar */
-    .modal-artworks::-webkit-scrollbar {
-      height: 4px;
-    }
-    .modal-artworks::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .modal-artworks::-webkit-scrollbar-thumb {
-      background: var(--line);
-      border-radius: 2px;
-    }
-    .modal::-webkit-scrollbar {
-      width: 4px;
-    }
-    .modal::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .modal::-webkit-scrollbar-thumb {
-      background: var(--line);
-      border-radius: 2px;
-    }
+    /* ===== 滚动条 ===== */
+    .modal-artworks::-webkit-scrollbar { height: 4px; }
+    .modal-artworks::-webkit-scrollbar-track { background: transparent; }
+    .modal-artworks::-webkit-scrollbar-thumb { background: var(--line); border-radius: 2px; }
+    .modal::-webkit-scrollbar { width: 4px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--line); border-radius: 2px; }
 
+    /* ===== 响应式 ===== */
     @media (max-width: 768px) {
-      .container {
-        padding: 48px 20px;
-      }
-
-      .title-vertical {
-        font-size: 24px;
-        letter-spacing: 8px;
-      }
-
-      .painters-grid {
-        gap: 24px;
-      }
-
-      .painter-avatar {
-        width: 64px;
-        height: 64px;
-      }
-
-      .modal {
-        padding: 28px 20px;
-        width: 94%;
-        max-height: 90vh;
-      }
-
-      .modal-artworks img {
-        height: 130px;
-      }
-
-      .modal-nav {
-        font-size: 32px;
-      }
-
-      .lightbox-img {
-        max-width: 96vw;
-        max-height: 80vh;
-      }
-
-      .lightbox-nav {
-        font-size: 36px;
-        padding: 8px;
-      }
+      .container { padding: 48px 20px; }
+      .title-vertical { font-size: 24px; letter-spacing: 8px; }
+      .painters-grid { gap: 24px; }
+      .painter-avatar { width: 64px; height: 64px; }
+      .painter-seal { font-size: 24px; }
+      .modal { padding: 28px 20px; width: 94%; max-height: 90vh; }
+      .modal-artworks .aw-item,
+      .modal-artworks img,
+      .modal-artworks .aw-fallback { height: 130px; }
+      .modal-artworks .aw-fallback { width: 180px; }
+      .modal-nav { font-size: 32px; }
+      .lightbox-img { max-width: 96vw; max-height: 78vh; }
+      .lightbox-nav { font-size: 36px; padding: 8px; }
     }
   </style>
 </head>
@@ -457,15 +446,12 @@
       <button class="modal-close" id="modalClose">&times;</button>
       <button class="modal-nav modal-prev" id="modalPrev">&lsaquo;</button>
       <button class="modal-nav modal-next" id="modalNext">&rsaquo;</button>
-      <div class="modal-portrait" id="modalPortrait"></div>
       <div class="modal-artworks" id="modalArtworks"></div>
-      <div class="modal-body">
-        <h2 class="modal-name" id="modalName"></h2>
-        <p class="modal-meta" id="modalMeta"></p>
-        <p class="modal-bio" id="modalBio"></p>
-        <p class="modal-masterpieces-label">代表作品（点击查看大图）</p>
-        <div class="modal-masterpieces" id="modalMasterpieces"></div>
-      </div>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-meta" id="modalMeta"></p>
+      <p class="modal-bio" id="modalBio"></p>
+      <p class="modal-masterpieces-label">代表作品（点击查看大图）</p>
+      <div class="modal-masterpieces" id="modalMasterpieces"></div>
     </div>
   </div>
 
@@ -474,11 +460,50 @@
     <button class="lightbox-close" id="lightboxClose">&times;</button>
     <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&lsaquo;</button>
     <button class="lightbox-nav lightbox-next" id="lightboxNext">&rsaquo;</button>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" onerror="this.classList.add('error')">
+    <div class="lightbox-placeholder" id="lightboxPlaceholder">
+      图片尚未配置<br>
+      请将作品图片放入 images/artworks/ 目录
+    </div>
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
   <script>
+    /*
+     * ====================================================================
+     * 图片配置说明
+     * ====================================================================
+     * 所有作品图片使用本地相对路径，存放在 images/artworks/ 目录下。
+     *
+     * 目录结构：
+     *   images/artworks/
+     *     gukaizhi-luoshenfutu.jpg     顾恺之 — 洛神赋图
+     *     gukaizhi-nvshizhentu.jpg      顾恺之 — 女史箴图
+     *     gukaizhi-lienvrenzhitu.jpg    顾恺之 — 列女仁智图
+     *     wudaozi-songzitianwangtu.jpg  吴道子 — 送子天王图
+     *     wudaozi-bashiqishenxian.jpg   吴道子 — 八十七神仙卷
+     *     wudaozi-diyubianxiangtu.jpg   吴道子 — 地狱变相图
+     *     zhangzeduan-qingming.jpg      张择端 — 清明上河图
+     *     zhangzeduan-jinmingchi.jpg    张择端 — 金明池争标图
+     *     huanggongwang-fuchun.jpg      黄公望 — 富春山居图
+     *     huanggongwang-tianchi.jpg     黄公望 — 天池石壁图
+     *     huanggongwang-jiufeng.jpg     黄公望 — 九峰雪霁图
+     *     shenzhou-lushangao.jpg        沈周 — 庐山高图
+     *     shenzhou-dongzhuang.jpg       沈周 — 东庄图册
+     *     shenzhou-yezuo.jpg            沈周 — 夜坐图
+     *     badashanren-hehua.jpg         八大山人 — 荷花水鸟图
+     *     badashanren-yushi.jpg         八大山人 — 鱼石图
+     *     badashanren-mianya.jpg        八大山人 — 眠鸭图
+     *
+     * 推荐图片来源：
+     *   - 故宫博物院数字文物库: https://www.dpm.org.cn/explore/collections
+     *   - 中华珍宝馆: https://www.ltfc.net/
+     *   - 书格: https://www.shuge.org/
+     *
+     * 没放图片时，页面上会显示水墨占位符，不影响整体效果。
+     * ====================================================================
+     */
+
     const painters = [
       {
         id: 'gukaizhi',
@@ -486,16 +511,16 @@
         dynasty: '东晋',
         years: '344-406',
         birthplace: '无锡人',
+        seal: '翩',
         bio: '东晋杰出画家、绘画理论家。博学多才，工诗赋、书法，尤精绘画。提出"以形写神""迁想妙得"的绘画理论，开创了中国画"传神"传统的先河，被后世尊为"画祖"。其画风线条连绵流畅，如"春蚕吐丝"。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Gu_Kaizhi_001.jpg/300px-Gu_Kaizhi_001.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Gu_Kaizhi_001.jpg/800px-Gu_Kaizhi_001.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Admonitions_Scene_1.jpg/800px-Admonitions_Scene_1.jpg'
+          'images/artworks/gukaizhi-luoshenfutu.jpg',
+          'images/artworks/gukaizhi-nvshizhentu.jpg'
         ],
         masterpieces: [
-          { name: '《洛神赋图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Gu_Kaizhi_001.jpg/1280px-Gu_Kaizhi_001.jpg' },
-          { name: '《女史箴图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Admonitions_Scene_1.jpg/1280px-Admonitions_Scene_1.jpg' },
-          { name: '《列女仁智图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Gu_Kaizhi_001.jpg/1280px-Gu_Kaizhi_001.jpg' }
+          { name: '《洛神赋图》', image: 'images/artworks/gukaizhi-luoshenfutu.jpg' },
+          { name: '《女史箴图》', image: 'images/artworks/gukaizhi-nvshizhentu.jpg' },
+          { name: '《列女仁智图》', image: 'images/artworks/gukaizhi-lienvrenzhitu.jpg' }
         ]
       },
       {
@@ -504,16 +529,16 @@
         dynasty: '唐代',
         years: '约680-759',
         birthplace: '阳翟人',
+        seal: '圣',
         bio: '唐代宫廷画家，被尊为"画圣"。擅佛道人物、山水，尤精于壁画。笔法豪放洒脱，线条圆转飘逸，创"吴带当风"的艺术风格。苏东坡评其"画至吴道子，古今之变、天下之能事毕矣"。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/EightySeven_Immortals.jpg/300px-EightySeven_Immortals.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Wu_Daozi.jpg/800px-Wu_Daozi.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/EightySeven_Immortals.jpg/800px-EightySeven_Immortals.jpg'
+          'images/artworks/wudaozi-songzitianwangtu.jpg',
+          'images/artworks/wudaozi-bashiqishenxian.jpg'
         ],
         masterpieces: [
-          { name: '《送子天王图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Wu_Daozi.jpg/1280px-Wu_Daozi.jpg' },
-          { name: '《八十七神仙卷》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/EightySeven_Immortals.jpg/1280px-EightySeven_Immortals.jpg' },
-          { name: '《地狱变相图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Wu_Daozi.jpg/1280px-Wu_Daozi.jpg' }
+          { name: '《送子天王图》', image: 'images/artworks/wudaozi-songzitianwangtu.jpg' },
+          { name: '《八十七神仙卷》', image: 'images/artworks/wudaozi-bashiqishenxian.jpg' },
+          { name: '《地狱变相图》', image: 'images/artworks/wudaozi-diyubianxiangtu.jpg' }
         ]
       },
       {
@@ -522,15 +547,15 @@
         dynasty: '北宋',
         years: '约1085-1145',
         birthplace: '诸城人',
+        seal: '卷',
         bio: '北宋末年宫廷画家，以风俗画闻名于世。其传世巨作《清明上河图》以长卷形式描绘汴京清明时节的繁华景象，共绘814个人物，堪称中国古代社会生活的百科全书，是中国最广为人知的传世名画。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg/300px-Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg/800px-Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Qingming_Scroll_Detail_1.jpg/800px-Qingming_Scroll_Detail_1.jpg'
+          'images/artworks/zhangzeduan-qingming.jpg',
+          'images/artworks/zhangzeduan-jinmingchi.jpg'
         ],
         masterpieces: [
-          { name: '《清明上河图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg/1280px-Along_the_River_During_the_Qingming_Festival_%28detail%29.jpg' },
-          { name: '《金明池争标图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Qingming_Scroll_Detail_1.jpg/1280px-Qingming_Scroll_Detail_1.jpg' }
+          { name: '《清明上河图》', image: 'images/artworks/zhangzeduan-qingming.jpg' },
+          { name: '《金明池争标图》', image: 'images/artworks/zhangzeduan-jinmingchi.jpg' }
         ]
       },
       {
@@ -539,16 +564,16 @@
         dynasty: '元代',
         years: '1269-1354',
         birthplace: '常熟人',
+        seal: '隐',
         bio: '元四家之首，文人山水画的巅峰代表。五十岁始学画，大器晚成。晚年隐居富春江畔，历时三年创作《富春山居图》，以"披麻皴"技法写出江南山水神韵，被誉为"画中兰亭"，影响了明清六百年山水画走向。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg/300px-Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg/800px-Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Huang_Gongwang_-_Dwelling_in_the_Fuchun_Mountains_%28detail%29.jpg/800px-Huang_Gongwang_-_Dwelling_in_the_Fuchun_Mountains_%28detail%29.jpg'
+          'images/artworks/huanggongwang-fuchun.jpg',
+          'images/artworks/huanggongwang-tianchi.jpg'
         ],
         masterpieces: [
-          { name: '《富春山居图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg/1280px-Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg' },
-          { name: '《天池石壁图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Huang_Gongwang_-_Dwelling_in_the_Fuchun_Mountains_%28detail%29.jpg/1280px-Huang_Gongwang_-_Dwelling_in_the_Fuchun_Mountains_%28detail%29.jpg' },
-          { name: '《九峰雪霁图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg/1280px-Dwelling_in_the_Fuchun_Mountains_%28The_Remaining_Mountain%29.jpg' }
+          { name: '《富春山居图》', image: 'images/artworks/huanggongwang-fuchun.jpg' },
+          { name: '《天池石壁图》', image: 'images/artworks/huanggongwang-tianchi.jpg' },
+          { name: '《九峰雪霁图》', image: 'images/artworks/huanggongwang-jiufeng.jpg' }
         ]
       },
       {
@@ -557,16 +582,16 @@
         dynasty: '明代',
         years: '1427-1509',
         birthplace: '长洲人',
+        seal: '吴',
         bio: '明代吴门画派创始人，"明四家"之首。一生不仕，隐居田园，以诗书画自娱。其画艺融宋元诸家之长，笔墨沉厚苍润，晚年愈见雄浑。他开创的吴门画派是明代影响最大的文人画流派，弟子文徵明、唐寅皆成大家。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Shen_Zhou_Lofty_Mount_Lu.jpg/300px-Shen_Zhou_Lofty_Mount_Lu.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Shen_Zhou_-_Poet_on_a_Mountaintop.jpg/800px-Shen_Zhou_-_Poet_on_a_Mountaintop.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Shen_Zhou_Lofty_Mount_Lu.jpg/800px-Shen_Zhou_Lofty_Mount_Lu.jpg'
+          'images/artworks/shenzhou-lushangao.jpg',
+          'images/artworks/shenzhou-dongzhuang.jpg'
         ],
         masterpieces: [
-          { name: '《庐山高图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Shen_Zhou_Lofty_Mount_Lu.jpg/1280px-Shen_Zhou_Lofty_Mount_Lu.jpg' },
-          { name: '《东庄图册》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Shen_Zhou_-_Poet_on_a_Mountaintop.jpg/1280px-Shen_Zhou_-_Poet_on_a_Mountaintop.jpg' },
-          { name: '《夜坐图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Shen_Zhou_Lofty_Mount_Lu.jpg/1280px-Shen_Zhou_Lofty_Mount_Lu.jpg' }
+          { name: '《庐山高图》', image: 'images/artworks/shenzhou-lushangao.jpg' },
+          { name: '《东庄图册》', image: 'images/artworks/shenzhou-dongzhuang.jpg' },
+          { name: '《夜坐图》', image: 'images/artworks/shenzhou-yezuo.jpg' }
         ]
       },
       {
@@ -575,16 +600,16 @@
         dynasty: '明末清初',
         years: '1626-1705',
         birthplace: '南昌人',
+        seal: '孤',
         bio: '本名朱耷，明宗室后裔。明亡后出家为僧，后改信道教。其画风极具个性和表现力，笔下的鱼鸟皆"白眼向天"，一笔一墨皆是亡国之痛与孤愤之情。构图极简，笔墨极精，是中国画史上最独特的表现主义先驱。',
-        avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bada_Shanren_-_Two_Birds.jpg/300px-Bada_Shanren_-_Two_Birds.jpg',
         artworks: [
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bada_Shanren_-_Two_Birds.jpg/800px-Bada_Shanren_-_Two_Birds.jpg',
-          'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Bada_Shanren_-_Lotus_and_Ducks.jpg/800px-Bada_Shanren_-_Lotus_and_Ducks.jpg'
+          'images/artworks/badashanren-hehua.jpg',
+          'images/artworks/badashanren-yushi.jpg'
         ],
         masterpieces: [
-          { name: '《荷花水鸟图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Bada_Shanren_-_Lotus_and_Ducks.jpg/1280px-Bada_Shanren_-_Lotus_and_Ducks.jpg' },
-          { name: '《鱼石图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bada_Shanren_-_Two_Birds.jpg/1280px-Bada_Shanren_-_Two_Birds.jpg' },
-          { name: '《眠鸭图》', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Bada_Shanren_-_Lotus_and_Ducks.jpg/1280px-Bada_Shanren_-_Lotus_and_Ducks.jpg' }
+          { name: '《荷花水鸟图》', image: 'images/artworks/badashanren-hehua.jpg' },
+          { name: '《鱼石图》', image: 'images/artworks/badashanren-yushi.jpg' },
+          { name: '《眠鸭图》', image: 'images/artworks/badashanren-mianya.jpg' }
         ]
       }
     ];
@@ -597,7 +622,9 @@
         card.className = 'painter-card';
         card.setAttribute('data-index', index);
         card.innerHTML = `
-          <div class="painter-avatar" style="background-image: url('${painter.avatar}')"></div>
+          <div class="painter-avatar">
+            <span class="painter-seal">${painter.seal}</span>
+          </div>
           <span class="painter-name">${painter.name}</span>
         `;
         card.addEventListener('click', () => openModal(index));
@@ -613,22 +640,25 @@
       const p = painters[index];
       const overlay = document.getElementById('modalOverlay');
 
-      document.getElementById('modalPortrait').style.backgroundImage = `url('${p.avatar}')`;
       document.getElementById('modalName').textContent = `${p.name} (${p.years})`;
       document.getElementById('modalMeta').textContent = `${p.dynasty} · ${p.birthplace}`;
       document.getElementById('modalBio').textContent = p.bio;
 
       const artworksDiv = document.getElementById('modalArtworks');
-      artworksDiv.innerHTML = p.artworks.map(url =>
-        `<img src="${url}" alt="${p.name} 作品" loading="lazy" onclick="openLightbox('${url}', '${p.name} 作品')">`
-      ).join('');
+      artworksDiv.innerHTML = p.artworks.map(url => `
+        <div class="aw-item">
+          <img src="${url}" alt="${p.name} 作品" loading="lazy"
+               onclick="openLightbox('${url}', '${p.name} 作品')"
+               onerror="this.classList.add('error')">
+          <div class="aw-fallback">${p.name}<br>作品</div>
+        </div>
+      `).join('');
 
       const mpDiv = document.getElementById('modalMasterpieces');
       mpDiv.innerHTML = p.masterpieces.map((m, i) =>
         `<span class="mp-link" data-mp-index="${i}" data-painter-index="${index}">${m.name}</span>`
       ).join('');
 
-      // 绑定作品名点击事件
       mpDiv.querySelectorAll('.mp-link').forEach(link => {
         link.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -643,8 +673,7 @@
     }
 
     function closeModal() {
-      const overlay = document.getElementById('modalOverlay');
-      overlay.classList.remove('active');
+      document.getElementById('modalOverlay').classList.remove('active');
       document.body.style.overflow = '';
     }
 
@@ -662,7 +691,7 @@
     document.getElementById('modalPrev').addEventListener('click', () => navigateModal(-1));
     document.getElementById('modalNext').addEventListener('click', () => navigateModal(1));
 
-    // ===== 灯箱（作品大图预览） =====
+    // ===== 灯箱 =====
     let lightboxPainterIndex = 0;
     let lightboxMpIndex = 0;
 
@@ -674,7 +703,6 @@
     }
 
     function openLightbox(url, caption) {
-      // 从普通作品图打开的简单灯箱
       lightboxPainterIndex = currentIndex;
       lightboxMpIndex = -1;
       showLightboxImage(url, caption);
@@ -682,16 +710,16 @@
 
     function showLightboxImage(url, caption) {
       const overlay = document.getElementById('lightboxOverlay');
-      document.getElementById('lightboxImg').src = url;
+      const img = document.getElementById('lightboxImg');
+      img.classList.remove('error');
+      img.src = url;
       document.getElementById('lightboxCaption').textContent = caption;
       overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
-      const overlay = document.getElementById('lightboxOverlay');
-      overlay.classList.remove('active');
-      // 如果模态框还在打开状态，保持 body overflow hidden
+      document.getElementById('lightboxOverlay').classList.remove('active');
       const modalOverlay = document.getElementById('modalOverlay');
       if (!modalOverlay.classList.contains('active')) {
         document.body.style.overflow = '';
@@ -699,10 +727,7 @@
     }
 
     function navigateLightbox(direction) {
-      if (lightboxMpIndex < 0) {
-        // 从普通作品图打开，没有前后切换
-        return;
-      }
+      if (lightboxMpIndex < 0) return;
       const mps = painters[lightboxPainterIndex].masterpieces;
       let nextMp = lightboxMpIndex + direction;
       if (nextMp < 0) nextMp = mps.length - 1;
