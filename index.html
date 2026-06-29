@@ -645,14 +645,22 @@
       document.getElementById('modalBio').textContent = p.bio;
 
       const artworksDiv = document.getElementById('modalArtworks');
-      artworksDiv.innerHTML = p.artworks.map(url => `
-        <div class="aw-item">
+      artworksDiv.innerHTML = p.artworks.map((url, i) => `
+        <div class="aw-item" data-aw-index="${i}" data-painter-index="${index}">
           <img src="${url}" alt="${p.name} 作品" loading="lazy"
-               onclick="openLightbox('${url}', '${p.name} 作品')"
                onerror="this.classList.add('error')">
           <div class="aw-fallback">${p.name}<br>作品</div>
         </div>
       `).join('');
+
+      artworksDiv.querySelectorAll('.aw-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pi = parseInt(item.dataset.painterIndex);
+          const ai = parseInt(item.dataset.awIndex);
+          openLightboxFromArtwork(pi, ai);
+        });
+      });
 
       const mpDiv = document.getElementById('modalMasterpieces');
       mpDiv.innerHTML = p.masterpieces.map((m, i) =>
@@ -692,20 +700,24 @@
     document.getElementById('modalNext').addEventListener('click', () => navigateModal(1));
 
     // ===== 灯箱 =====
+    let lightboxMode = 'artwork'; // 'artwork' | 'masterpiece'
     let lightboxPainterIndex = 0;
-    let lightboxMpIndex = 0;
+    let lightboxItemIndex = 0;
 
     function openLightboxFromMasterpiece(painterIndex, mpIndex) {
+      lightboxMode = 'masterpiece';
       lightboxPainterIndex = painterIndex;
-      lightboxMpIndex = mpIndex;
+      lightboxItemIndex = mpIndex;
       const mp = painters[painterIndex].masterpieces[mpIndex];
       showLightboxImage(mp.image, mp.name);
     }
 
-    function openLightbox(url, caption) {
-      lightboxPainterIndex = currentIndex;
-      lightboxMpIndex = -1;
-      showLightboxImage(url, caption);
+    function openLightboxFromArtwork(painterIndex, awIndex) {
+      lightboxMode = 'artwork';
+      lightboxPainterIndex = painterIndex;
+      lightboxItemIndex = awIndex;
+      const p = painters[painterIndex];
+      showLightboxImage(p.artworks[awIndex], `${p.name} 作品`);
     }
 
     function showLightboxImage(url, caption) {
@@ -727,14 +739,26 @@
     }
 
     function navigateLightbox(direction) {
-      if (lightboxMpIndex < 0) return;
-      const mps = painters[lightboxPainterIndex].masterpieces;
-      let nextMp = lightboxMpIndex + direction;
-      if (nextMp < 0) nextMp = mps.length - 1;
-      if (nextMp >= mps.length) nextMp = 0;
-      lightboxMpIndex = nextMp;
-      const mp = mps[lightboxMpIndex];
-      showLightboxImage(mp.image, mp.name);
+      const p = painters[lightboxPainterIndex];
+      let items, nextIndex;
+
+      if (lightboxMode === 'masterpiece') {
+        items = p.masterpieces;
+      } else {
+        items = p.artworks;
+      }
+
+      nextIndex = lightboxItemIndex + direction;
+      if (nextIndex < 0) nextIndex = items.length - 1;
+      if (nextIndex >= items.length) nextIndex = 0;
+      lightboxItemIndex = nextIndex;
+
+      if (lightboxMode === 'masterpiece') {
+        const mp = items[nextIndex];
+        showLightboxImage(mp.image, mp.name);
+      } else {
+        showLightboxImage(items[nextIndex], `${p.name} 作品`);
+      }
     }
 
     document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
