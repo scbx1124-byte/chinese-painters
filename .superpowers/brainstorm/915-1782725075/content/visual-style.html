@@ -1,0 +1,58 @@
+<h2>视觉风格 — 哪种配色和氛围最对味？</h2>
+<p class="subtitle">基于你选的横轴排列布局，展示三种不同的视觉风格</p>
+
+<div class="cards">
+  <div class="card" data-choice="ink" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#f5f0e8; padding:40px 20px; text-align:center; min-height:200px; display:flex;flex-direction:column;align-items:center;justify-content:center; border-radius:2px;">
+        <div style="font-family:serif; font-size:22px; color:#2c2c2c; letter-spacing:6px; margin-bottom:24px;">中国古代画家</div>
+        <div style="display:flex; gap:16px; justify-content:center;">
+          <div style="width:56px;height:56px;border-radius:50%;background:#c8b89a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3a3020;border:1px solid #b8a080;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#c8b89a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3a3020;border:1px solid #b8a080;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#c8b89a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3a3020;border:1px solid #b8a080;">头像</div>
+        </div>
+        <div style="font-size:11px;color:#999; margin-top:16px;">宣纸底色 · 墨色文字 · 印章点缀</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>水墨古韵</h3>
+      <p>仿宣纸的暖米色底色，墨色(#2c2c2c)文字，赭石色(#8b7355)点缀。整体像一幅旧绢本古画，温暖沉稳。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="pure" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#fff; padding:40px 20px; text-align:center; min-height:200px; display:flex;flex-direction:column;align-items:center;justify-content:center; border:1px solid #eee; border-radius:2px;">
+        <div style="font-family:serif; font-size:22px; color:#1a1a1a; letter-spacing:6px; margin-bottom:24px;">中国古代画家</div>
+        <div style="display:flex; gap:16px; justify-content:center;">
+          <div style="width:56px;height:56px;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;border:1px solid #ddd;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;border:1px solid #ddd;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;border:1px solid #ddd;">头像</div>
+        </div>
+        <div style="font-size:11px;color:#999; margin-top:16px;">纯白底 · 极简 · 极致留白</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>素白极简</h3>
+      <p>纯白底色，极简到只剩下必需元素。大面积留白就是内容本身——"计白当黑"的最直接表达。更现代，更冷峻。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="dark" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1c1c1c; padding:40px 20px; text-align:center; min-height:200px; display:flex;flex-direction:column;align-items:center;justify-content:center; border-radius:2px;">
+        <div style="font-family:serif; font-size:22px; color:#d4c8b0; letter-spacing:6px; margin-bottom:24px;">中国古代画家</div>
+        <div style="display:flex; gap:16px; justify-content:center;">
+          <div style="width:56px;height:56px;border-radius:50%;background:#3a3020;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b8a080;border:1px solid #5a4a30;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#3a3020;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b8a080;border:1px solid #5a4a30;">头像</div>
+          <div style="width:56px;height:56px;border-radius:50%;background:#3a3020;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b8a080;border:1px solid #5a4a30;">头像</div>
+        </div>
+        <div style="font-size:11px;color:#777; margin-top:16px;">黑底 · 金色文字 · 碑拓质感</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>墨夜碑拓</h3>
+      <p>深色底色模拟碑拓效果，金色(#d4c8b0)文字和白描线条。像在暗室中观赏一幅被灯光照亮的古画，有仪式感和戏剧性。</p>
+    </div>
+  </div>
+</div>
